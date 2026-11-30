@@ -1,0 +1,23 @@
+name: Compilar VST3 (Windows)
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configurar
+        run: cmake -S SandresTonalidades_repo_GitHub -B build -G "Visual Studio 17 2022" -A x64
+
+      - name: Compilar
+        run: cmake --build build --config Release
+
+      - name: Subir plugin
+        uses: actions/upload-artifact@v4
+        with:
+          name: Sandres-tonalidades-VST3-Windows
+          path: build/SandresTonalidades_artefacts/Release/VST3/
